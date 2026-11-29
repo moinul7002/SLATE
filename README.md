@@ -11,7 +11,7 @@ No in-situ value is a model input. Inputs are satellite pixels, acquisition geom
 
 | Path | What it is |
 |---|---|
-| `src/` | Every stage of the pipeline as a Python script. Each script's docstring gives its inputs, outputs and usage. |
+| `src/` | The stages of the pipeline behind the paper, as Python scripts. Each script's docstring gives its inputs, outputs and usage. |
 | `data/folds_2023_2024.csv` | The 589 stations of 2023-2024 with coordinates, spatial block, river basin, and the fold of each protocol. |
 | `data/folds_2025.csv` | The same for the records of 2025, including the new stations. |
 | `data/insitu_visits_*.csv` | Sampling visits with the seven targets (surface layer, replicates averaged). |
@@ -57,11 +57,13 @@ rebuilt from the public archives by the first stages.
 
 1. In-situ data and folds: `ck1b_fetch_syke.py`, `ck1c_insitu_ext.py`, `ck4_folds.py`; records of 2025: `cf1_confirm_data.py`.
 2. Sentinel-2 windows and visit-acquisition pairs: `ck2_fetch_s2.py`, `ck3_pairs.py`.
-3. Image chips and frozen-encoder embeddings: `fm1_fetch_chips.py`, `fm2_embed.py`.
+3. Image chips and frozen-encoder embeddings: `fm1_fetch_chips.py`, `fm2_embed.py`, `merge_emb.py`.
 4. Models: `ck5c_twolevel.py` (SLATE, nested models, ablations), `ck5b_pooled_baselines.py`, `ck5_experiments.py`
-   (neural baselines and Gaussian-process fusion), `ref_insitu.py` and `ref_history.py` (references).
-5. Scores: `score_plan.py` (uses `ck6_report.py`); retrieval correlations: `s4_retrieval.py`.
-6. Tables and figures: `ck9_tables.py`, `ck8_figures.py`, `ck8b_examples.py`, `ck8e_framework.py`.
+   (neural baselines and Gaussian-process fusion), `ref_insitu.py` (references built from in-situ values).
+   `ex1_candidates.py` and `fm3_baselines.py` hold functions these scripts import.
+5. Validation check of the image components: `val_ci.py`.
+6. Scores: `score_plan.py` (uses `ck6_report.py`); retrieval correlations: `s4_retrieval.py`.
+7. Tables and figures: `ck9_tables.py`, `ck8_figures.py`, `ck8b_examples.py`, `ck8e_framework.py` (uses `ck8d_real_figs.py`).
 
 Model, feature and hyperparameter choices are made on validation folds only.
 

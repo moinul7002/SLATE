@@ -1,6 +1,4 @@
 __pycache__/
 *.pyc
 .venv/
-ext/
-conf/
-conf25/
+work/
